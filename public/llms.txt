@@ -1,0 +1,32 @@
+# Aometry
+
+> An operating system for autonomous businesses. Aometry turns business objectives into continuous, coordinated action: it holds organisational context, delegates work to AI agents, verifies outcomes independently and learns from what happened.
+
+Aometry is in development at Axion Ventures. This site introduces the concept and collects early access interest. It does not claim that planned capabilities are already available.
+
+## Key facts
+
+- Product: Aometry
+- Company: Axion Ventures
+- Category: operating system for autonomous businesses
+- Audience: solopreneurs, technical founders and small startup teams
+- Status: in development; early access opening in stages
+- Website: https://aometry.com
+
+## What Aometry is designed to do
+
+- Keep objectives and organisational context persistent across sessions and agents.
+- Execute continuously without repeated prompting.
+- Delegate authority to agents with explicit boundaries.
+- Coordinate work across business functions.
+- Verify outcomes independently of the agent that did the work.
+- Learn from outcomes and adapt its context.
+- Give founders visibility without constant micromanagement.
+
+## The closed loop
+
+Assigned, in motion, delivered, verified, learned, then back to the objective. Assignment is not completion. Completion requires verification. If verification fails, the work is re-planned, retried with another agent, or escalated.
+
+## Pages
+
+- [Home](https://aometry.com/): concept, closed-loop operating model, capabilities, founding story, FAQ and early access.

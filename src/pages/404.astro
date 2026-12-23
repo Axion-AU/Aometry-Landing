@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RouteMarker from '../components/RouteMarker.astro';
+---
+
+<BaseLayout
+  title="Page not found | Aometry"
+  description="The page you were looking for is not on the route. Head back to Aometry."
+  noindex
+>
+  <section class="not-found">
+    <div class="wrap">
+      <div>
+        <h1 class="marked">This route doesn't go anywhere.</h1>
+        <p>
+          The page may have moved, or the link may be wrong. The rest of the site is still on
+          the map.
+        </p>
+        <div class="hero-actions">
+          <a class="button" href="/">Back to Aometry</a>
+          <a class="text-link" href="/#concept">
+            <span class="link-label">Read the concept</span>
+            <span class="button-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+      <RouteMarker state="blocked" class="not-found-marker" />
+    </div>
+  </section>
+</BaseLayout>

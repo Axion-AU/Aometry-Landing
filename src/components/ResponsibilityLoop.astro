@@ -1,0 +1,71 @@
+---
+import RouteMarker from './RouteMarker.astro';
+
+const stations = [
+  {
+    name: 'Assigned',
+    text: 'An objective enters with context, constraints and the authority to act.',
+  },
+  {
+    name: 'In motion',
+    text: 'Agents are chosen for the work and coordinated across business functions.',
+  },
+  {
+    name: 'Delivered',
+    text: 'The work comes back as a claim, not a conclusion.',
+  },
+  {
+    name: 'Verified',
+    text: 'An independent check tests the outcome against the objective.',
+    gate: true,
+  },
+  {
+    name: 'Learned',
+    text: 'The outcome is recorded and becomes context for the next decision.',
+  },
+];
+---
+
+<div class="loop-panel">
+  <div class="loop-intro">
+    <h2 class="marked">Assignment is not completion.</h2>
+    <p>
+      Aometry is built around a closed loop. Every responsibility moves through the same
+      stations, and nothing counts as complete until an independent check says it landed.
+    </p>
+    <p class="loop-verdict">Completion requires verification.</p>
+    <RouteMarker state="verify" class="loop-marker" />
+  </div>
+
+  <div class="loop-route">
+    <ol class="loop-stations">
+      {
+        stations.map((station) => (
+          <li class:list={['loop-station', { 'loop-station--gate': station.gate }]}>
+            <h3>{station.name}</h3>
+            <p>{station.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="loop-blocked">
+      <RouteMarker state="blocked" />
+      <div>
+        <h3>When verification fails</h3>
+        <p>
+          The work goes back with a reason: re-plan, retry with a different agent, or escalate
+          to you. A blocker is a state, not a dead end.
+        </p>
+      </div>
+    </div>
+
+    <p class="loop-return">
+      <svg viewBox="0 0 22 22" fill="none" aria-hidden="true">
+        <path d="M4 9a7.5 7.5 0 1 1 1.2 8" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+        <path d="M4 3v6h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+      The loop returns to the objective, carrying what was learned.
+    </p>
+  </div>
+</div>

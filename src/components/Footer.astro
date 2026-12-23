@@ -1,0 +1,33 @@
+---
+import Logo from './Logo.astro';
+import RouteMarker from './RouteMarker.astro';
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="/" aria-label="Aometry home">
+          <Logo size="lg" />
+        </a>
+        <p>An operating system for autonomous businesses.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="/#concept">Concept</a></li>
+          <li><a href="/#loop">Closed loop</a></li>
+          <li><a href="/#capabilities">Capabilities</a></li>
+          <li><a href="/#why">Why it exists</a></li>
+          <li><a href="/#early-access">Early access</a></li>
+        </ul>
+      </nav>
+      <div class="footer-marker" aria-hidden="true">
+        <RouteMarker state="execute" />
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Aometry is an <span class="strong">Axion Ventures</span> product.</p>
+      <p>© 2026 Axion Ventures. In development.</p>
+    </div>
+  </div>
+</footer>

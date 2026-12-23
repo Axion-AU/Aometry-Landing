@@ -1,0 +1,123 @@
+---
+interface Props {
+  /** Execute: moving forward. Verify: turning back to check. Blocked: obstruction found. */
+  state?: 'execute' | 'verify' | 'blocked';
+  /** Provide only when the illustration carries meaning not stated in nearby text. */
+  label?: string;
+  class?: string;
+}
+
+const { state = 'execute', label, class: className } = Astro.props;
+const decorative = !label;
+const uid = `marker-${Math.random().toString(36).slice(2, 9)}`;
+const armRotation = state === 'execute' ? -24 : state === 'verify' ? 160 : 14;
+---
+
+<svg
+  class:list={['route-marker', `route-marker--${state}`, className]}
+  viewBox="0 0 260 248"
+  fill="none"
+  xmlns="http://www.w3.org/2000/svg"
+  role={decorative ? undefined : 'img'}
+  aria-hidden={decorative ? 'true' : undefined}
+  focusable="false"
+>
+  {label && <title>{label}</title>}
+
+  <!-- ground -->
+  <ellipse cx="114" cy="236" rx="77" ry="9" fill="#dcedfb" />
+
+  <!-- legs -->
+  <g fill="#12212f">
+    <rect x="80" y="190" width="18" height="40" rx="7" />
+    <rect x="126" y="190" width="18" height="40" rx="7" />
+    <rect x="63" y="220" width="43" height="15" rx="7.5" />
+    <rect x="117" y="220" width="45" height="15" rx="7.5" />
+  </g>
+
+  <!-- back plate -->
+  <rect x="34" y="42" width="128" height="150" rx="38" fill="#8fc3f2" />
+
+  <!-- body -->
+  <rect x="48" y="54" width="128" height="150" rx="38" fill="#0b57d0" />
+
+  <!-- face -->
+  <rect x="64" y="70" width="96" height="66" rx="22" fill="#f6faff" />
+  <g fill="#12212f">
+    <rect x="90" y="90" width="10" height="24" rx="5" />
+    <rect x="112" y="90" width="10" height="24" rx="5" />
+  </g>
+
+  <!-- body hatching -->
+  <g fill="#ffffff">
+    <path d="M68 186 82 162h10l-14 24Z" />
+    <path d="M90 186 104 162h10l-14 24Z" />
+    <path d="M112 186 126 162h10l-14 24Z" />
+  </g>
+
+  <!-- arm -->
+  <g transform={`rotate(${armRotation} 152 146)`}>
+    <rect x="152" y="139" width="66" height="14" fill="#ffc61a" />
+    <path d="M212 126 244 146 212 166Z" fill="#ffc61a" />
+  </g>
+  <circle cx="152" cy="146" r="16" fill="#f6faff" />
+  <circle cx="152" cy="146" r="8.5" fill="#12212f" />
+
+  {state === 'execute' && (
+    <g stroke="#12212f" stroke-width="6" stroke-linecap="round">
+      <path d="M172 56 182 40" />
+      <path d="M188 64 204 52" />
+      <path d="M194 78 212 72" />
+    </g>
+  )}
+
+  {state === 'verify' && (
+    <g>
+      <rect x="184" y="104" width="68" height="90" rx="9" fill="#f6faff" stroke="#12212f" stroke-width="4" />
+      <g>
+        <rect x="196" y="120" width="15" height="15" rx="2" fill="#ffc61a" />
+        <path d="m199.5 127.5 3 3 5.5-6.5" stroke="#12212f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="219" y="125" width="21" height="4.5" rx="2.25" fill="#12212f" />
+      </g>
+      <g>
+        <rect x="196" y="146" width="15" height="15" rx="2" fill="#ffc61a" />
+        <path d="m199.5 153.5 3 3 5.5-6.5" stroke="#12212f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        <rect x="219" y="151" width="21" height="4.5" rx="2.25" fill="#12212f" />
+      </g>
+      <g>
+        <rect x="196" y="172" width="15" height="15" rx="2" fill="#f6faff" stroke="#12212f" stroke-width="2.5" />
+        <rect x="219" y="177" width="21" height="4.5" rx="2.25" fill="#12212f" />
+      </g>
+    </g>
+  )}
+
+  {state === 'blocked' && (
+    <g>
+      <defs>
+        <clipPath id={uid}>
+          <rect x="180" y="164" width="70" height="24" rx="3" />
+        </clipPath>
+      </defs>
+      <!-- warning sign -->
+      <g stroke="#e8452f" stroke-width="5" stroke-linecap="round">
+        <path d="M238 112 246 102" />
+        <path d="M250 124 259 122" />
+        <path d="M232 104 234 94" />
+      </g>
+      <circle cx="214" cy="138" r="17" fill="#e8452f" />
+      <rect x="211" y="128" width="6" height="15" rx="3" fill="#ffffff" />
+      <circle cx="214" cy="148" r="3.2" fill="#ffffff" />
+      <!-- barrier -->
+      <g stroke="#12212f" stroke-width="7" stroke-linecap="round">
+        <path d="M192 188v30" />
+        <path d="M238 188v30" />
+      </g>
+      <rect x="180" y="164" width="70" height="24" rx="3" fill="#f6faff" stroke="#12212f" stroke-width="3.5" />
+      <g clip-path={`url(#${uid})`} fill="#e8452f">
+        <path d="M184 190 202 164h12l-18 26Z" />
+        <path d="M206 190 224 164h12l-18 26Z" />
+        <path d="M228 190 246 164h12l-18 26Z" />
+      </g>
+    </g>
+  )}
+</svg>

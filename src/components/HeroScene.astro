@@ -1,0 +1,51 @@
+---
+import RouteMarker from './RouteMarker.astro';
+---
+
+<div class="hero-visual" aria-hidden="true">
+  <svg
+    class="hero-route"
+    viewBox="0 0 560 480"
+    fill="none"
+    preserveAspectRatio="xMidYMid meet"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <path d="M196 30 560 0v326L282 452Z" fill="#eaf3fc" />
+    <path
+      class="route-dash"
+      d="M322 280c54-6 88-40 140-78"
+      stroke="#12212f"
+      stroke-width="4"
+      stroke-linecap="round"
+      stroke-dasharray="1 15"
+    />
+    <circle cx="322" cy="280" r="5" fill="#ffc61a" />
+    <path d="M466 96v110" stroke="#12212f" stroke-width="7" stroke-linecap="round" />
+    <path d="m466 96 78 24-78 24Z" fill="#ffc61a" />
+  </svg>
+
+  <RouteMarker class="hero-marker" state="execute" />
+
+  <div class="hero-checklist">
+    <div class="check-row">
+      <span class="check-box check-box--done">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="m3.5 8.4 3 3.1 6-7" stroke="#12212f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="check-line"></span>
+    </div>
+    <div class="check-row">
+      <span class="check-box check-box--done">
+        <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="m3.5 8.4 3 3.1 6-7" stroke="#12212f" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </span>
+      <span class="check-line"></span>
+    </div>
+    <div class="check-row">
+      <span class="check-box"></span>
+      <span class="check-line"></span>
+    </div>
+  </div>
+</div>
