@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import { SITE } from '../config';
 ---
 
 <header class="site-header">
@@ -14,6 +15,6 @@ import Logo from './Logo.astro';
         <li><a href="/#why">Why it exists</a></li>
       </ul>
     </nav>
-    <a class="button button--small header-cta" href="/#early-access">Early access</a>
+    <a class="button button--small header-cta" href={SITE.contactUrl}>Ask about Aometry</a>
   </div>
 </header>

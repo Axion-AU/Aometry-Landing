@@ -47,7 +47,7 @@ const faqs = [
   {
     question: 'Is Aometry available?',
     answer:
-      'Not yet. Aometry is in development at Axion Ventures and early access is opening in stages. Request access to hear when a seat is available.',
+      'No. Aometry is in development at Axion Ventures and is not available for sign-up. There is no early access list yet.',
   },
   {
     question: 'How is it different from an AI assistant?',
@@ -65,9 +65,9 @@ const faqs = [
       "Aometry is an Axion Ventures product. It is shaped by Axion's ongoing experiment in delegating business operations to autonomous AI.",
   },
   {
-    question: 'How do I get early access?',
+    question: 'How can I ask about Aometry?',
     answer:
-      'Use the request form on this page. For now it opens an email draft; a direct intake service will replace it before early access opens.',
+      'Use the contact link on this page to open the Axion Ventures contact page. No early access intake service or mailing list for Aometry is connected yet.',
   },
 ];
 
@@ -82,7 +82,8 @@ const schema = {
       logo: `${siteUrl}/apple-touch-icon.png`,
       parentOrganization: {
         '@type': 'Organization',
-        name: 'Axion Ventures',
+        name: SITE.parent,
+        url: SITE.parentUrl,
       },
     },
     {
@@ -98,9 +99,11 @@ const schema = {
       '@id': `${siteUrl}/#software`,
       name: 'Aometry',
       applicationCategory: 'BusinessApplication',
-      description: SITE.shortDescription,
+      description:
+        'An operating system for autonomous businesses. In development and not available for sign-up.',
       url: `${siteUrl}/`,
       publisher: { '@id': `${siteUrl}/#organization` },
+      creativeWorkStatus: 'In development',
     },
     {
       '@type': 'FAQPage',
@@ -128,8 +131,8 @@ const schema = {
           direction, delegate the execution and stay in control.
         </p>
         <div class="hero-actions">
-          <a class="button" href="#early-access">
-            Request early access
+          <a class="button" href={SITE.contactUrl}>
+            Ask about Aometry
             <span class="button-arrow" aria-hidden="true">→</span>
           </a>
           <a class="text-link" href="#concept">
@@ -137,7 +140,10 @@ const schema = {
             <span class="button-arrow" aria-hidden="true">→</span>
           </a>
         </div>
-        <p class="hero-note">In development at <span class="strong">Axion Ventures</span>.</p>
+        <p class="hero-note">
+          In development at <span class="strong">Axion Ventures</span>. Not available for
+          sign-up.
+        </p>
       </div>
       <HeroScene />
     </div>
@@ -281,8 +287,8 @@ const schema = {
         </p>
         <p>
           Aometry is being built to carry those responsibilities at the scale of a small
-          company. It is in development. Early access is opening in stages, and the loop has to
-          be trustworthy before it is convenient.
+          company. It is in development, and the loop has to be trustworthy before it is
+          convenient.
         </p>
         <p class="story-source">
           <span class="source-dot" aria-hidden="true"></span>
@@ -311,44 +317,26 @@ const schema = {
     </div>
   </section>
 
-  <section class="early-access" id="early-access">
+  <section class="early-access" id="contact" aria-labelledby="contact-heading">
     <div class="wrap">
       <div>
-        <h2 class="marked">Get early access.</h2>
-        <p class="access-lede">
-          Aometry is in development. Leave your work email and we will be in touch when a seat
-          opens.
-        </p>
+        <h2 id="contact-heading" class="marked">Ask about Aometry.</h2>
+        <p class="access-lede">Aometry is in development. Not available for sign-up.</p>
         <p class="access-note">
           <span class="note-dot" aria-hidden="true"></span>
-          Opening in stages, starting with a small group.
+          No early access intake service or mailing list is available yet.
         </p>
       </div>
 
-      <form
-        class="access-form"
-        action={`mailto:${SITE.earlyAccessEmail}`}
-        method="post"
-        enctype="text/plain"
-      >
-        <label for="early-email">Work email</label>
-        <div class="access-row">
-          <input
-            class="access-input"
-            id="early-email"
-            name="email"
-            type="email"
-            autocomplete="email"
-            placeholder="you@company.com"
-            required
-          />
-          <button class="button button--signal" type="submit">Request access</button>
-        </div>
-        <p class="form-note">
-          For now this opens a draft in your email app. A direct intake service is not connected
-          yet, so nothing is stored on this site.
+      <div>
+        <a class="button button--signal" href={SITE.contactUrl}>
+          Contact Axion about Aometry
+          <span class="button-arrow" aria-hidden="true">→</span>
+        </a>
+        <p class="access-note">
+          The Axion Ventures contact page is the current route for questions about Aometry.
         </p>
-      </form>
+      </div>
     </div>
   </section>
 </BaseLayout>

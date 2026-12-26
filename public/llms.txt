@@ -2,7 +2,7 @@
 
 > An operating system for autonomous businesses. Aometry turns business objectives into continuous, coordinated action: it holds organisational context, delegates work to AI agents, verifies outcomes independently and learns from what happened.
 
-Aometry is in development at Axion Ventures. This site introduces the concept and collects early access interest. It does not claim that planned capabilities are already available.
+Aometry is in development at Axion Ventures. This site introduces the concept. It does not claim that planned capabilities are already available.
 
 ## Key facts
 
@@ -10,8 +10,9 @@ Aometry is in development at Axion Ventures. This site introduces the concept an
 - Company: Axion Ventures
 - Category: operating system for autonomous businesses
 - Audience: solopreneurs, technical founders and small startup teams
-- Status: in development; early access opening in stages
+- Status: in development; not available for sign-up
 - Website: https://aometry.com
+- Contact: https://axionventures.com.au/contact
 
 ## What Aometry is designed to do
 
@@ -29,4 +30,4 @@ Assigned, in motion, delivered, verified, learned, then back to the objective. A
 
 ## Pages
 
-- [Home](https://aometry.com/): concept, closed-loop operating model, capabilities, founding story, FAQ and early access.
+- [Home](https://aometry.com/): concept, closed-loop operating model, capabilities, founding story, FAQ and contact route.

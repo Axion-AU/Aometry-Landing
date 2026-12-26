@@ -2,7 +2,7 @@
 
 The standalone product website for **Aometry**, an operating system for autonomous businesses, built by **Axion Ventures**.
 
-Aometry turns business objectives into continuous, coordinated action. It keeps organisational context, coordinates AI agents, verifies outcomes independently and learns from what happened. This site introduces the product, explains the closed-loop operating model and collects early access interest.
+Aometry turns business objectives into continuous, coordinated action. It keeps organisational context, coordinates AI agents, verifies outcomes independently and learns from what happened. This site introduces the product, explains the closed-loop operating model and routes enquiries to Axion Ventures. There is no sign-up or early access list.
 
 ## Stack
 
@@ -67,20 +67,13 @@ The Route Marker is a reusable SVG component with three states: `execute`, `veri
 
 ## Content and configuration
 
-- `src/config.ts` holds the site name, descriptions, parent company and early access address.
+- `src/config.ts` holds the site name, descriptions, parent company, parent URL and contact route.
 - `astro.config.mjs` holds the canonical origin as `site`. **It is currently provisional (`https://aometry.com`).** Change it to the real deployment URL before publishing. Canonical tags, Open Graph URLs, the sitemap and robots.txt all follow it.
 - Homepage structured data (Organization, WebSite, SoftwareApplication, FAQPage) is generated in `src/pages/index.astro` from the same FAQ content that is rendered on the page.
 
-## Early access
+## Contact and availability
 
-The form uses a `mailto:` action. It opens a draft in the visitor's email app and the site stores nothing. `SITE.earlyAccessEmail` is currently provisional (`early-access@aometry.com`).
-
-Before launch this needs one of:
-
-1. A confirmed mailbox at that address, or
-2. A real intake endpoint (form service or a small serverless function) wired to the form.
-
-It also needs a privacy notice describing what is collected, where it is stored and how long it is kept. The on-page note should then be updated, since it currently explains the interim mechanism honestly.
+Aometry is in development and is not available for sign-up. There is no early access intake service or mailing list. Calls to action link to the existing Axion Ventures contact route: `https://axionventures.com.au/contact`.
 
 ## SEO, AEO and GEO
 
@@ -111,8 +104,8 @@ Set the production domain in Cloudflare, then update `site` in `astro.config.mjs
 
 ## Outstanding requirements
 
-- Confirm the production domain and early access email address.
-- Connect a real early access intake service and publish a privacy policy.
+- Confirm the production domain.
+- Confirm whether a dedicated Aometry contact route or intake service is wanted.
 - Add social profile URLs to the structured data if Axion Ventures has them.
 - Deploy the site. This repository has not been deployed anywhere.
 - Review legal and brand copy before a public launch.
