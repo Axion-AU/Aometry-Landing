@@ -1050,6 +1050,16 @@ div[id] {
   max-width: 52ch;
 }
 
+.early-access a {
+  color: var(--white);
+  text-decoration-color: var(--yellow);
+  text-underline-offset: 0.2em;
+}
+
+.early-access a:hover {
+  color: var(--yellow);
+}
+
 .early-access :focus-visible {
   outline-color: var(--yellow);
 }

@@ -68,12 +68,14 @@ The Route Marker is a reusable SVG component with three states: `execute`, `veri
 ## Content and configuration
 
 - `src/config.ts` holds the site name, descriptions, parent company, parent URL and contact route.
-- `astro.config.mjs` holds the canonical origin as `site`. **It is currently provisional (`https://aometry.com`).** Change it to the real deployment URL before publishing. Canonical tags, Open Graph URLs, the sitemap and robots.txt all follow it.
+- `astro.config.mjs` holds the canonical origin as `site` (`https://aometry.axionventures.com.au`). Canonical tags, Open Graph URLs, the sitemap and robots.txt all follow it.
 - Homepage structured data (Organization, WebSite, SoftwareApplication, FAQPage) is generated in `src/pages/index.astro` from the same FAQ content that is rendered on the page.
 
 ## Contact and availability
 
-Aometry is in development and is not available for sign-up. There is no early access intake service or mailing list. Calls to action link to the existing Axion Ventures contact route: `https://axionventures.com.au/contact`.
+Aometry is in development and is not available for sign-up. There is no early access intake service. Contact calls to action link to the existing Axion Ventures contact route: `https://axionventures.com.au/contact`.
+
+The updates form posts to the local `/api/newsletter` route. `public/_worker.js` forwards the email address to the Axion double opt-in newsletter intake at `https://axionventures.com.au/api/newsletter` with `source=aometry-landing` and `interests=products`. No Resend key is stored in this repository or project. Confirmation, welcome list membership and unsubscribe are handled by the Axion Worker and Resend. `public/_routes.json` limits the Pages Function to `/api/newsletter`.
 
 ## SEO, AEO and GEO
 
@@ -92,8 +94,10 @@ Cloudflare Pages:
 - Output directory: `dist`
 - No adapter is needed because the output is fully static.
 - `public/_headers` is copied to `dist/_headers` and applies security and font-cache headers.
+- `public/_worker.js` is copied to `dist/_worker.js` and handles `/api/newsletter` as the Pages Function.
+- `public/_routes.json` is copied to `dist/_routes.json` and restricts the Function to `/api/newsletter`.
 
-Set the production domain in Cloudflare, then update `site` in `astro.config.mjs` and rebuild.
+Deploy with `npx wrangler pages deploy dist --project-name aometry-landing` and bind `aometry.axionventures.com.au` to that project.
 
 ## Verification
 
@@ -104,7 +108,6 @@ Set the production domain in Cloudflare, then update `site` in `astro.config.mjs
 
 ## Outstanding requirements
 
-- Confirm the production domain.
 - Confirm whether a dedicated Aometry contact route or intake service is wanted.
 - Add social profile URLs to the structured data if Axion Ventures has them.
 - Deploy the site. This repository has not been deployed anywhere.

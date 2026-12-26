@@ -329,12 +329,40 @@ const schema = {
       </div>
 
       <div>
-        <a class="button button--signal" href={SITE.contactUrl}>
-          Contact Axion about Aometry
-          <span class="button-arrow" aria-hidden="true">→</span>
-        </a>
+        <form
+          class="access-form"
+          method="post"
+          action="/api/newsletter"
+          aria-label="Subscribe to Aometry updates"
+        >
+          <input type="hidden" name="source" value="aometry-landing" />
+          <div style="display:none" aria-hidden="true">
+            <label>
+              Leave this field empty
+              <input type="text" name="website" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <label for="updates-email">Email address for Aometry updates</label>
+          <div class="access-row">
+            <input
+              class="access-input"
+              id="updates-email"
+              name="email"
+              type="email"
+              autocomplete="email"
+              placeholder="you@example.com"
+              required
+            />
+            <button class="button button--signal" type="submit">Subscribe</button>
+          </div>
+          <p class="form-note">
+            Occasional updates about Aometry. Confirm by email and unsubscribe in one click. Read
+            the <a href="https://axionventures.com.au/policies/privacy">privacy policy</a>.
+          </p>
+        </form>
         <p class="access-note">
-          The Axion Ventures contact page is the current route for questions about Aometry.
+          <a href={SITE.contactUrl}>Contact Axion about Aometry</a> for questions about the
+          concept.
         </p>
       </div>
     </div>

@@ -11,8 +11,9 @@ Aometry is in development at Axion Ventures. This site introduces the concept. I
 - Category: operating system for autonomous businesses
 - Audience: solopreneurs, technical founders and small startup teams
 - Status: in development; not available for sign-up
-- Website: https://aometry.com
+- Website: https://aometry.axionventures.com.au
 - Contact: https://axionventures.com.au/contact
+- Newsletter: posts to /api/newsletter and forwards to the Axion double opt-in intake (Resend)
 
 ## What Aometry is designed to do
 
@@ -30,4 +31,4 @@ Assigned, in motion, delivered, verified, learned, then back to the objective. A
 
 ## Pages
 
-- [Home](https://aometry.com/): concept, closed-loop operating model, capabilities, founding story, FAQ and contact route.
+- [Home](https://aometry.axionventures.com.au/): concept, closed-loop operating model, capabilities, founding story, FAQ, newsletter and contact route.
